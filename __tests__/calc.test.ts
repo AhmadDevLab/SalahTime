@@ -46,3 +46,20 @@ describe('prayer calculation', () => {
     expect(Math.abs(h.day - 1)).toBeLessThanOrEqual(1);
   });
 });
+
+describe('forbidden times', () => {
+  it('detects every forbidden window of the day, and nothing outside them', () => {
+    const s = resolveSettings(DEFAULT_SETTINGS, 'PK');
+    const day = computeDay(new Date(2026, 11, 20, 12), KARACHI, s);
+    const windows = day.filter(x => x.category === 'forbidden');
+    expect(windows.map(w => w.key)).toEqual(['sunrise', 'zawal', 'sunset']);
+    for (const w of windows) {
+      const mid = new Date((w.start.getTime() + w.end.getTime()) / 2);
+      const { forbidden } = findCurrentAndNext(computeTimeline(mid, KARACHI, s), mid);
+      expect(forbidden?.key).toBe(w.key);
+      console.log(`${w.key.padEnd(8)} ${fmt(w.start)}-${fmt(w.end)} → red line ON`);
+    }
+    const afternoon = new Date(2026, 11, 20, 14, 0);
+    expect(findCurrentAndNext(computeTimeline(afternoon, KARACHI, s), afternoon).forbidden).toBeNull();
+  });
+});

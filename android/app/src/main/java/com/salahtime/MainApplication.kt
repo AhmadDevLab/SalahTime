@@ -6,6 +6,7 @@ import com.facebook.react.ReactApplication
 import com.facebook.react.ReactHost
 import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
+import com.facebook.react.modules.i18nmanager.I18nUtil
 
 class MainApplication : Application(), ReactApplication {
 
@@ -22,6 +23,10 @@ class MainApplication : Application(), ReactApplication {
 
   override fun onCreate() {
     super.onCreate()
+    // The LED board is laid out for Urdu by hand, so never let RN mirror it
+    // when the phone's language is Urdu/Arabic (that flips the 7-segment digits).
+    I18nUtil.instance.allowRTL(this, false)
+    I18nUtil.instance.forceRTL(this, false)
     loadReactNative(this)
   }
 }

@@ -43,7 +43,7 @@ function getPosition(highAccuracy: boolean) {
     (resolve, reject) =>
       Geolocation.getCurrentPosition(
         pos => resolve(pos.coords),
-        err => reject(new Error(err.message)),
+        () => reject(new Error('مقام معلوم نہیں ہو سکا، GPS آن کر کے دوبارہ کوشش کریں')),
         {
           enableHighAccuracy: highAccuracy,
           timeout: highAccuracy ? 15000 : 20000,
@@ -57,7 +57,7 @@ function getPosition(highAccuracy: boolean) {
 async function reverseGeocode(latitude: number, longitude: number) {
   try {
     const res = await fetch(
-      `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`,
+      `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=ur`,
     );
     const j = await res.json();
     const place = j.city || j.locality || j.principalSubdivision;
@@ -84,7 +84,7 @@ export function useLocation() {
     try {
       if (!(await ensurePermission())) {
         throw new Error(
-          'Location permission denied. Enable it in Settings to get accurate prayer times.',
+          'مقام کی اجازت نہیں دی گئی۔ درست اوقات کے لیے فون کی ترتیبات میں اجازت دیں۔',
         );
       }
       let coords;
@@ -105,7 +105,7 @@ export function useLocation() {
       setStatus('ready');
       AsyncStorage.setItem(KEY, JSON.stringify(loc)).catch(() => {});
     } catch (e: any) {
-      setError(e?.message ?? 'Unable to get location');
+      setError(e?.message ?? 'مقام معلوم نہیں ہو سکا');
       setStatus('error');
     }
   }, []);

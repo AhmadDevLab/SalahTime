@@ -16,6 +16,11 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
       return
     }
 
+    // The LED board is laid out for Urdu by hand, so never let RN mirror it
+    // when the phone's language is Urdu/Arabic (that flips the 7-segment digits).
+    RCTI18nUtil.sharedInstance().allowRTL(false)
+    RCTI18nUtil.sharedInstance().forceRTL(false)
+
     dependencyProvider = RCTAppDependencyProvider()
     reactNativeFactory = RCTReactNativeFactory(delegate: self)
     window = UIWindow(windowScene: windowScene)

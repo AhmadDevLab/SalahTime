@@ -18,6 +18,21 @@ export type HighLatKey =
   | 'seventhofthenight'
   | 'twilightangle';
 
+/** Prayers that can be shown on the home board, top to bottom. */
+export const HOME_PRAYER_KEYS = [
+  'tahajjud',
+  'fajr',
+  'ishraq',
+  'chasht',
+  'dhuhr',
+  'asr',
+  'maghrib',
+  'awwabin',
+  'isha',
+  'jumuah',
+] as const;
+export type HomePrayerKey = (typeof HOME_PRAYER_KEYS)[number];
+
 export interface Settings {
   method: MethodKey | 'auto';
   madhab: MadhabKey | 'auto';
@@ -31,6 +46,8 @@ export interface Settings {
   sunsetMakruhMinutes: number;
   /** Days added to the calculated Hijri date (moon-sighting correction). */
   hijriAdjust: number;
+  /** Prayers the user has removed from the home board. */
+  hiddenPrayers: HomePrayerKey[];
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -42,6 +59,7 @@ export const DEFAULT_SETTINGS: Settings = {
   zawalMinutes: 10,
   sunsetMakruhMinutes: 15,
   hijriAdjust: 0,
+  hiddenPrayers: [],
 };
 
 export const METHOD_LABELS: Record<MethodKey, string> = {

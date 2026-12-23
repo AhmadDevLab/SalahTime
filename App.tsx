@@ -1,13 +1,13 @@
 import React from 'react';
 import { StatusBar } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { HomeScreen } from './src/HomeScreen';
+import { LedHomeScreen } from './src/screens/LedHomeScreen';
 
 function App() {
   return (
     <SafeAreaProvider>
       <StatusBar barStyle="light-content" />
-      <HomeScreen />
+      <LedHomeScreen />
     </SafeAreaProvider>
   );
 }
